@@ -1,0 +1,84 @@
+{
+  "sections": {
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "g1": {
+          "type": "group",
+          "settings": {
+            "title": "Using it"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Tell customers how many working days it takes, and what it costs.</p>",
+            "open": true
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use it for the first time?",
+            "answer": "<p>Describe the first five minutes.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I clean it?",
+            "answer": "<p>Say what to use, how often, and what to avoid.</p>"
+          }
+        },
+        "g2": {
+          "type": "group",
+          "settings": {
+            "title": "Returns and repairs"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I send it back?",
+            "answer": "<p>Explain how many days they have, and who pays for the parcel.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "What does the guarantee cover?",
+            "answer": "<p>Say what you repair, and for how long.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Do you sell spare parts?",
+            "answer": "<p>Link to the parts you sell.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "q1",
+        "q2",
+        "q3",
+        "g2",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Questions",
+        "heading_size": "h1",
+        "text": "<p>Something missing? Write to us and we will help.</p>",
+        "button_label": "Contact us",
+        "color_scheme": "scheme_1"
+      }
+    }
+  },
+  "order": [
+    "faq"
+  ]
+}

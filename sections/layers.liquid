@@ -1,0 +1,241 @@
+{%- comment -%}
+  The product comes apart while the page scrolls. Every part is a sticky picture in a track that ends at its own
+  row, so each one stays behind next to its text while the rest moves on. There is no script in it: only the
+  colors of the parts follow the chosen variant with the help of theme.js.
+  Offsets are counted in widths of a part picture, because all part pictures are equally wide.
+{%- endcomment -%}
+{%- assign product = section.settings.product -%}
+{%- liquid
+  assign stage_color = product.selected_or_first_available_variant.metafields.custom.stage.value
+  assign look = ''
+-%}
+{%- if settings.stage_follows_variant and stage_color != blank -%}
+  {%- capture look -%}{%- render 'look-style', color: stage_color, scheme: section.settings.color_scheme -%}{%- endcapture -%}
+{%- endif -%}
+{%- liquid
+  assign parts = product.selected_or_first_available_variant.metafields.custom.parts.value
+  assign count = section.blocks.size
+  assign bottom = 0.0
+  assign tops = ''
+  assign heights = ''
+  for block in section.blocks
+    assign picture = parts[forloop.index0] | default: block.settings.picture
+    assign height = 0.5
+    if picture
+      assign height = 1.0 | divided_by: picture.aspect_ratio
+    endif
+    assign shared = 0
+    unless forloop.first
+      assign shared = block.settings.overlap | divided_by: 100.0 | times: height
+    endunless
+    assign top = bottom | minus: shared
+    assign tops = tops | append: top | append: ','
+    assign heights = heights | append: height | append: ','
+    assign bottom = top | plus: height
+  endfor
+  assign tops = tops | split: ','
+  assign heights = heights | split: ','
+-%}
+
+<div class="layers color-{{ section.settings.color_scheme }} color-scheme" id="inside" style="{{ look | strip }}" data-look>
+  <div class="page-width">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="layers__head">
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+        <div class="rte">{{ section.settings.text }}</div>
+      </div>
+    {%- endif -%}
+
+    <div class="layers__grid" style="--whole: {{ bottom }}; --column: {{ section.settings.column | divided_by: 100.0 }}; --size: {{ section.settings.size | divided_by: 100.0 }};">
+      {%- for block in section.blocks -%}
+        {%- assign picture = parts[forloop.index0] | default: block.settings.picture -%}
+        {%- assign top = tops[forloop.index0] -%}
+        {%- assign height = heights[forloop.index0] -%}
+        <div class="layers__track{% if block.settings.under %} layers__track--under{% endif %}" style="--at: {{ top }}; --h: {{ height }}; grid-row: 1 / {{ forloop.index | plus: 1 }}; z-index: {{ count | minus: forloop.index0 }};">
+          {%- if picture -%}
+            {{ picture | image_url: width: 1200 | image_tag: class: 'layers__part', loading: 'lazy', widths: '400, 600, 900, 1200', sizes: '(min-width: 990px) 44vw, 110vw', alt: '' }}
+          {%- else -%}
+            <div class="layers__part layers__part--empty"></div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+
+      {%- for block in section.blocks -%}
+        <div class="layers__row{% cycle '', ' layers__row--other' %}{% if block.settings.under %} layers__row--under{% endif %}" style="--h: {{ heights[forloop.index0] }}; grid-row: {{ forloop.index }};" {{ block.shopify_attributes }}>
+          <div class="layers__text">
+            {%- if block.settings.figure != blank -%}
+              <p class="figure"><strong>{{ block.settings.figure | escape }}</strong> <span>{{ block.settings.figure_label | escape }}</span></p>
+            {%- endif -%}
+            <h3 class="h2">{{ block.settings.title | escape }}</h3>
+            <div class="rte">{{ block.settings.text }}</div>
+            {%- if block.settings.close_up != blank -%}
+              <div class="layers__close-up media media--landscape">{{ block.settings.close_up | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 22vw, 50vw', alt: block.settings.close_up.alt }}</div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+  {% render 'looks', product: product, scheme: section.settings.color_scheme, parts: true %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.layers.name",
+  "tag": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.layers.settings.product.label",
+      "info": "t:sections.layers.settings.product.info"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.layers.settings.heading.label",
+      "default": "What is inside"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.layers.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h0",
+          "label": "t:sections.layers.settings.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.layers.settings.heading_size.options__2.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.layers.settings.heading_size.options__3.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.layers.settings.heading_size.options__4.label"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.layers.settings.text.label",
+      "default": "<p>Keep scrolling, and it comes apart.</p>"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "label": "t:sections.layers.settings.size.label",
+      "min": 50,
+      "max": 130,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "info": "t:sections.layers.settings.size.info"
+    },
+    {
+      "type": "range",
+      "id": "column",
+      "label": "t:sections.layers.settings.column.label",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "info": "t:sections.layers.settings.column.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.layers.settings.color_scheme.label",
+      "default": "scheme_2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "part",
+      "name": "t:sections.layers.blocks.part.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "picture",
+          "label": "t:sections.layers.blocks.part.settings.picture.label",
+          "info": "t:sections.layers.blocks.part.settings.picture.info"
+        },
+        {
+          "type": "range",
+          "id": "overlap",
+          "label": "t:sections.layers.blocks.part.settings.overlap.label",
+          "min": 0,
+          "max": 150,
+          "step": 2,
+          "unit": "%",
+          "default": 0,
+          "info": "t:sections.layers.blocks.part.settings.overlap.info"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.layers.blocks.part.settings.title.label",
+          "default": "A part"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.layers.blocks.part.settings.text.label",
+          "default": "<p>What it does, and why it is made this way.</p>"
+        },
+        {
+          "type": "text",
+          "id": "figure",
+          "label": "t:sections.layers.blocks.part.settings.figure.label"
+        },
+        {
+          "type": "text",
+          "id": "figure_label",
+          "label": "t:sections.layers.blocks.part.settings.figure_label.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "close_up",
+          "label": "t:sections.layers.blocks.part.settings.close_up.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "under",
+          "label": "t:sections.layers.blocks.part.settings.under.label",
+          "info": "t:sections.layers.blocks.part.settings.under.info",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.layers.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "part"
+        },
+        {
+          "type": "part"
+        },
+        {
+          "type": "part"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

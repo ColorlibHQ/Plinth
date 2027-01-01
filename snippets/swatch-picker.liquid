@@ -1,0 +1,32 @@
+{%- comment -%}
+  The swatches of a product as a row of radio buttons on its card. Each one carries what the card
+  needs to change: the picture, the price and the link. With `submit` they choose the variant
+  that the plus button adds, so they also work without JavaScript.
+  Usage: {% render 'swatch-picker', option: option, form_id: form_id, uid: uid, submit: true, more_url: product.url %}
+{%- endcomment -%}
+<fieldset class="swatches">
+  <legend class="visually-hidden">{{ option.name | escape }}</legend>
+  {%- for value in option.values limit: 6 -%}
+    {%- assign variant = value.variant -%}
+    {%- if variant == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign second = variant.metafields.custom.gallery.value.first -%}
+    <label class="swatch-choice{% unless value.available %} swatch-choice--sold-out{% endunless %}" title="{{ value.name | escape }}" style="{% render 'swatch-style', swatch: value.swatch %}">
+      <input
+        type="radio"
+        {% if submit %}name="id" form="{{ form_id }}"{% else %}name="swatch-{{ uid }}"{% endif %}
+        value="{{ variant.id }}"
+        data-swatch-choice="{{ value.name | escape }}"
+        data-url="{{ variant.url }}"
+        data-price="{{ variant.price | money | strip_html | escape }}"
+        {% if variant.featured_image %}data-image="{{ variant.featured_image | image_url: width: 1000 }}"{% endif %}
+        {% if second %}data-second="{{ second | image_url: width: 1000 }}"{% endif %}
+        {% unless value.available %}data-sold-out{% endunless %}
+        {% if value.selected %}checked{% endif %}
+      >
+      <span class="visually-hidden">{{ value.name | escape }}</span>
+    </label>
+  {%- endfor -%}
+  {%- if option.values.size > 6 -%}
+    <a href="{{ more_url }}" class="swatches__more" aria-label="{{ 'products.swatches.all' | t: count: option.values.size }}">+{{ option.values.size | minus: 6 }}</a>
+  {%- endif -%}
+</fieldset>

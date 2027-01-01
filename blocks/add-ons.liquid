@@ -1,0 +1,72 @@
+{%- comment -%}
+  Products that can be ticked and go into the cart together with the main one. An extra that comes in the
+  chosen color (or any other option value the two share) is added in that one.
+{%- endcomment -%}
+{%- assign product = closest.product | default: section.settings.product | default: product -%}
+{%- assign extras = product.metafields.custom.add_ons.value | default: block.settings.products -%}
+{%- if extras != blank -%}
+  {%- assign chosen = product.selected_or_first_available_variant.options -%}
+  <fieldset class="add-ons" data-fragment="add-ons" {{ block.shopify_attributes }}>
+    <legend class="variant-option__label">{{ block.settings.heading | escape }}</legend>
+    {%- for extra in extras limit: 4 -%}
+      {%- assign extra_variant = extra.selected_or_first_available_variant -%}
+      {%- if extra.id == product.id or extra.available == false -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign matched = false
+        for candidate in extra.variants
+          for value in candidate.options
+            if matched == false and candidate.available and chosen contains value
+              assign extra_variant = candidate
+              assign matched = true
+            endif
+          endfor
+          if matched
+            break
+          endif
+        endfor
+        assign extra_image = extra_variant.featured_media.preview_image | default: extra.featured_image
+      -%}
+      <label class="add-on">
+        <input type="checkbox" id="AddOn-{{ section.id }}-{{ extra.id }}" value="{{ extra_variant.id }}" data-add-on="{{ extra.id }}">
+        {%- if extra_image -%}
+          <span class="media media--square">{{ extra_image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '64, 128, 200', sizes: '3.5rem', alt: '' }}</span>
+        {%- endif -%}
+        <span class="add-on__name">{{ extra.title | escape }}{% unless extra.has_only_default_variant %}, {{ extra_variant.title | escape }}{% endunless %}
+          {%- assign note = extra.metafields.custom.note.value -%}
+          {%- if note != blank -%}<small>{{ note | escape }}</small>{%- endif -%}
+        </span>
+        <span class="add-on__price">{{ extra_variant.price | money }}</span>
+      </label>
+    {%- endfor -%}
+  </fieldset>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.add-ons.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blocks.add-ons.settings.heading.label",
+      "default": "Add to your order"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "t:blocks.add-ons.settings.products.label",
+      "limit": 4,
+      "info": "t:blocks.add-ons.settings.products.info"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:blocks.add-ons.settings.paragraph__1.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.add-ons.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

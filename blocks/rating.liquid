@@ -1,0 +1,21 @@
+{%- assign product = closest.product | default: section.settings.product | default: product -%}
+{%- if product.metafields.reviews.rating.value != blank -%}
+  <div class="product__rating" {{ block.shopify_attributes }}>{% render 'rating', product: product, long: true %}</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.rating.name",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.rating.settings.paragraph__1.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.rating.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

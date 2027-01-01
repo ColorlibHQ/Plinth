@@ -1,0 +1,9 @@
+{%- comment -%}
+  Stands in for a picture that has not been chosen yet: something on a plinth.
+  Usage: {% render 'placeholder' %} or, where a plinth is already there, {% render 'placeholder', bare: true %}
+{%- endcomment -%}
+{%- if bare -%}
+<svg class="placeholder-svg placeholder-svg--bare" viewBox="22 13.7 56 56" aria-hidden="true" focusable="false"><path d="M38 34h24v34H38zM43 34v-8h14v8M38 42h24"/></svg>
+{%- else -%}
+<svg class="placeholder-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M38 34h24v34H38zM43 34v-8h14v8M38 42h24"/><path d="M24 71c0-3 11.6-5 26-5s26 2 26 5-11.6 5-26 5-26-2-26-5ZM24 71v7c0 3 11.6 5 26 5s26-2 26-5v-7"/></svg>
+{%- endif -%}

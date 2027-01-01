@@ -1,0 +1,84 @@
+{%- comment -%} The last word on the page: a large heading, the product, and the button once more. {%- endcomment -%}
+{%- assign product = section.settings.product -%}
+{%- liquid
+  assign stage_color = product.selected_or_first_available_variant.metafields.custom.stage.value
+  assign look = ''
+-%}
+{%- if settings.stage_follows_variant and stage_color != blank -%}
+  {%- capture look -%}{%- render 'look-style', color: stage_color, scheme: section.settings.color_scheme -%}{%- endcapture -%}
+{%- endif -%}
+{%- assign picture = section.settings.picture | default: product.featured_image -%}
+<div class="finale color-{{ section.settings.color_scheme }} color-scheme" style="{{ look | strip }}" data-look>
+  <div class="finale__inner page-width">
+    <h2 class="h0">{{ section.settings.heading | escape }}</h2>
+    <div class="finale__buy">
+      <div class="rte">{{ section.settings.text }}</div>
+      {%- if product != blank -%}
+        <a class="button" href="{% if request.page_type == 'index' or request.path == product.url %}#buy{% else %}{{ product.url }}{% endif %}">{{ section.settings.button_label | escape }} {{ product.price_min | money }}</a>
+      {%- endif -%}
+    </div>
+    <div class="finale__picture">
+      {%- if picture != blank -%}
+        {{ picture | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '500, 800, 1100, 1400, 1800', sizes: '(min-width: 990px) 50vw, 100vw', alt: picture.alt }}
+      {%- else -%}
+        {% render 'placeholder' %}
+      {%- endif -%}
+    </div>
+  </div>
+  {% render 'looks', product: product, scheme: section.settings.color_scheme %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.finale.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.finale.settings.product.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.finale.settings.heading.label",
+      "default": "Ready when you are"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.finale.settings.text.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.finale.settings.button_label.label",
+      "default": "Buy it for",
+      "info": "t:sections.finale.settings.button_label.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "picture",
+      "label": "t:sections.finale.settings.picture.label",
+      "info": "t:sections.finale.settings.picture.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.finale.settings.color_scheme.label",
+      "default": "scheme_2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.finale.presets.preset__1.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

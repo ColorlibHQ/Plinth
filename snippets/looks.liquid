@@ -1,0 +1,25 @@
+{%- comment -%}
+  What changes on the page when another color is chosen: the background of the stage (variant metafield
+  custom.stage) and the pictures of the parts (custom.parts). One entry for each value of the option that
+  has swatches. theme.js reads it when the variant changes.
+  Usage: {% render 'looks', product: product, scheme: section.settings.color_scheme, parts: true %}
+{%- endcomment -%}
+{%- assign shown = 0 -%}
+{%- capture entries -%}
+  {%- for option in product.options_with_values -%}
+    {%- unless option.values.first.swatch -%}{%- continue -%}{%- endunless -%}
+    {%- for value in option.values -%}
+      {%- assign custom = value.variant.metafields.custom -%}
+      {%- if shown > 0 -%},{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {{ value.name | json }}: {
+        "style": {% if settings.stage_follows_variant and custom.stage.value != blank %}{% capture style %}{% render 'look-style', color: custom.stage.value, scheme: scheme %}{% endcapture %}{{ style | strip | json }}{% else %}""{% endif %}
+        {%- if parts -%},"parts": [{%- for part in custom.parts.value -%}{{ part | image_url: width: 1200 | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endif -%}
+      }
+    {%- endfor -%}
+    {%- break -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 1 -%}
+  <script type="application/json" data-looks="{{ product.id }}">{ {{ entries }} }</script>
+{%- endif -%}

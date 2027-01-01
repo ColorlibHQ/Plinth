@@ -1,0 +1,139 @@
+{%- assign product = closest.product | default: section.settings.product | default: product -%}
+{%- unless product.has_only_default_variant -%}
+  {%- liquid
+    assign product_form_id = 'ProductForm-' | append: product.id
+    assign pack_name = block.settings.pack_option | downcase | strip
+  -%}
+  <div class="variant-picker" data-variant-picker data-fragment="variants-{{ block.id }}" {{ block.shopify_attributes }}>
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign option_index = forloop.index
+        assign option_key = option.name | downcase
+        assign packs = false
+        if option_key == pack_name
+          assign packs = true
+          assign one = option.values.first.variant
+          assign one_count = option.values.first.name | plus: 0
+          if one_count == 0
+            assign one_count = 1
+          endif
+          assign one_price = one.price | divided_by: one_count
+        endif
+      -%}
+      <div class="variant-option" role="radiogroup" aria-labelledby="OptionName-{{ product.id }}-{{ option_index }}">
+        <div class="variant-option__label">
+          <span id="OptionName-{{ product.id }}-{{ option_index }}">{{ option.name }}</span>
+          {%- unless packs %}<span class="variant-option__value" data-option-label>{{ option.selected_value }}</span>{% endunless -%}
+        </div>
+
+        <div class="{% if packs %}packs{% else %}variant-option__values{% endif %}">
+          {%- for value in option.values -%}
+            {%- liquid
+              assign input_id = 'Option-' | append: product.id | append: '-' | append: option_index | append: '-' | append: forloop.index
+              assign style = 'button'
+              if value.swatch and block.settings.style != 'button'
+                assign style = block.settings.style
+              endif
+            -%}
+            <div class="{% if packs %}pack{% else %}variant-option__item{% endif %}">
+              <input
+                class="variant-option__input"
+                type="radio"
+                id="{{ input_id }}"
+                name="{{ option.name | escape }}-{{ product.id }}"
+                value="{{ value | escape }}"
+                form="{{ product_form_id }}-options"
+                data-option-name="{{ option.name | escape }}"
+                data-option-value-id="{{ value.id }}"
+                {% if value.product_url %}data-product-url="{{ value.product_url }}"{% endif %}
+                {% if value.selected %}checked{% endif %}
+              >
+              {%- if packs -%}
+                {%- comment -%} The price of one piece and the saving come from the prices of the variants, so they are always true. {%- endcomment -%}
+                {%- liquid
+                  assign pieces = value.name | plus: 0
+                  if pieces == 0
+                    assign pieces = 1
+                  endif
+                  assign each = value.variant.price | divided_by: pieces
+                  assign saved = 0
+                  if one_price > 0 and each < one_price
+                    assign saved = one_price | minus: each | times: 100.0 | divided_by: one_price | round
+                  endif
+                -%}
+                <label class="pack__label{% unless value.available %} pack__label--unavailable{% endunless %}" for="{{ input_id }}">
+                  <span class="pack__name">{{ value.name | escape }}</span>
+                  {%- if saved > 0 -%}
+                    <span class="pack__save">{{ 'products.packs.save' | t: percent: saved }}</span>
+                  {%- endif -%}
+                  <span class="pack__price">
+                    {{ value.variant.price | money }}
+                    {%- if pieces > 1 -%}{%- assign each_price = each | money -%}<small>{{ 'products.packs.each' | t: price: each_price }}</small>{%- endif -%}
+                  </span>
+                  {%- unless value.available -%}
+                    <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+                  {%- endunless -%}
+                </label>
+              {%- else -%}
+                <label
+                  class="variant-option__button variant-option__button--{{ style }}{% unless value.available %} variant-option__button--unavailable{% endunless %}"
+                  for="{{ input_id }}"
+                  {% if style == 'swatch' %}title="{{ value.name | escape }}"{% endif %}
+                >
+                  {%- if style != 'button' -%}<i class="swatch-dot" style="{% render 'swatch-style', swatch: value.swatch %}" aria-hidden="true"></i>{%- endif -%}
+                  <span{% if style == 'swatch' %} class="visually-hidden"{% endif %}>{{ value.name }}</span>
+                  {%- unless value.available -%}
+                    <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+                  {%- endunless -%}
+                </label>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+
+    <script type="application/json" data-selected-variant>{{ product.selected_or_first_available_variant | json }}</script>
+  </div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "t:blocks.variant-picker.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:blocks.variant-picker.settings.style.label",
+      "info": "t:blocks.variant-picker.settings.style.info",
+      "options": [
+        {
+          "value": "named",
+          "label": "t:blocks.variant-picker.settings.style.options__1.label"
+        },
+        {
+          "value": "swatch",
+          "label": "t:blocks.variant-picker.settings.style.options__2.label"
+        },
+        {
+          "value": "button",
+          "label": "t:blocks.variant-picker.settings.style.options__3.label"
+        }
+      ],
+      "default": "swatch"
+    },
+    {
+      "type": "text",
+      "id": "pack_option",
+      "label": "t:blocks.variant-picker.settings.pack_option.label",
+      "info": "t:blocks.variant-picker.settings.pack_option.info",
+      "default": "Pack"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.variant-picker.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

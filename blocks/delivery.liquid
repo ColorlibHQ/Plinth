@@ -1,0 +1,59 @@
+{%- comment -%}
+  The days a parcel is likely to arrive, counted from the visitor's own date. Weekends are left out.
+  Nothing is promised for a variant that is sold out or never travels in a parcel, such as a gift card.
+{%- endcomment -%}
+{%- assign product = closest.product | default: section.settings.product | default: product -%}
+{%- liquid
+  assign from = block.settings.min_days
+  assign to = block.settings.max_days | at_least: from
+  assign variant = product.selected_or_first_available_variant
+-%}
+<div data-fragment="delivery" {{ block.shopify_attributes }}>{%- if variant.available and variant.requires_shipping -%}
+<delivery-days class="delivery" data-from="{{ from }}" data-to="{{ to }}" data-text="{{ 'products.delivery.between' | t: from: '#1', to: '#2' | escape }}">
+  {% render 'icon', name: 'truck' %}
+  <p>
+    <span data-delivery-text>{{ 'products.delivery.days' | t: from: from, to: to }}</span>
+    {%- if block.settings.note != blank -%}<span class="delivery__note">{{ block.settings.note | escape }}</span>{%- endif -%}
+  </p>
+</delivery-days>
+{%- endif -%}</div>
+
+{% schema %}
+{
+  "name": "t:blocks.delivery.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "min_days",
+      "label": "t:blocks.delivery.settings.min_days.label",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "unit": "d",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "max_days",
+      "label": "t:blocks.delivery.settings.max_days.label",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "unit": "d",
+      "default": 5,
+      "info": "t:blocks.delivery.settings.max_days.info"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:blocks.delivery.settings.note.label",
+      "default": "Free returns within 30 days"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.delivery.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

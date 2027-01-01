@@ -1,0 +1,131 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "size": "h2"
+          }
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_tax_note": true,
+            "show_installments": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "variant-picker": {
+          "type": "variant-picker",
+          "settings": {
+            "style": "named",
+            "pack_option": "Pack"
+          }
+        },
+        "quantity": {
+          "type": "quantity",
+          "settings": {}
+        },
+        "plans": {
+          "type": "purchase-options",
+          "settings": {}
+        },
+        "buy-buttons": {
+          "type": "buy-buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_pickup_availability": true
+          }
+        },
+        "delivery": {
+          "type": "delivery",
+          "settings": {
+            "min_days": 3,
+            "max_days": 5,
+            "note": "Free returns within 30 days"
+          }
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": {
+            "threshold": 10
+          }
+        },
+        "add-ons": {
+          "type": "add-ons",
+          "settings": {
+            "heading": "Add to your order"
+          }
+        },
+        "facts": {
+          "type": "product-facts",
+          "settings": {
+            "facts": "Size: custom.dimensions\nWeight: custom.weight\nMaterial: custom.material\nFits: custom.fits"
+          }
+        },
+        "shipping": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Shipping and returns",
+            "content": "<p>Add details about delivery times and your returns policy.</p>"
+          }
+        },
+        "care": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Care",
+            "content": "<p>Explain how to clean it, and what to keep it away from.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "rating",
+        "price",
+        "description",
+        "variant-picker",
+        "quantity",
+        "plans",
+        "buy-buttons",
+        "delivery",
+        "inventory",
+        "add-ons",
+        "facts",
+        "shipping",
+        "care"
+      ],
+      "settings": {
+        "media_layout": "grid",
+        "media_ratio": "square",
+        "one_variant": true,
+        "turntable": true,
+        "sticky_info": true,
+        "color_scheme": "scheme_1"
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Goes with it",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns": 4,
+        "color_scheme": "scheme_1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

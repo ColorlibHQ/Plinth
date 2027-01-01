@@ -1,0 +1,58 @@
+{%- comment -%}
+  A product that can be turned comes first (variant metafield custom.turn, see turntable.liquid).
+  After it the chosen variant's own picture, the rest of its pictures (variant metafield custom.gallery),
+  then the pictures that belong to no variant.
+  Products without variant pictures show everything.
+  Usage: {% render 'product-gallery', product: product, section: section %}
+{%- endcomment -%}
+{%- liquid
+  assign ratio = section.settings.media_ratio
+  assign variant = product.selected_or_first_available_variant
+  assign featured = variant.featured_media | default: product.featured_media
+  assign owned = '|'
+  if section.settings.one_variant and variant.featured_media
+    assign ids = product.variants | map: 'featured_media' | compact | map: 'id' | uniq | join: '|'
+    assign owned = owned | append: ids | append: '|'
+    for option in product.options_with_values
+      for value in option.values
+        assign owned = owned | append: value.variant.featured_media.id | append: '|'
+      endfor
+    endfor
+    assign own_pictures = variant.metafields.custom.gallery.value
+  endif
+  assign total = 1
+  assign turns = false
+  if section.settings.turntable and variant.metafields.custom.turn.value != blank
+    assign turns = true
+    assign total = 2
+  endif
+-%}
+<product-gallery {% if owned != '|' %}data-one-variant{% endif %}>
+  <div
+    class="product__media-scroller product__media-scroller--{{ section.settings.media_layout }}"
+    id="ProductMedia-{{ section.id }}"
+    aria-label="{{ 'products.product.media_gallery' | t }}"
+    role="group"
+  >
+    {%- if turns -%}
+      <div class="media media--turn">{% render 'turntable', product: product, variant: variant, plinth: true, sizes: '(min-width: 990px) 34vw, 80vw' %}</div>
+    {%- endif -%}
+    {%- assign first_picture = true -%}
+    {%- if turns -%}{%- assign first_picture = false -%}{%- endif -%}
+    {% render 'product-media', media: featured, ratio: ratio, first: first_picture, title: product.title %}
+    {%- for picture in own_pictures -%}
+      {%- assign total = total | plus: 1 -%}
+      <div class="media media--{{ ratio }}">
+        {{ picture | image_url: width: 1500 | image_tag: loading: 'lazy', widths: '350, 550, 750, 1100, 1500', sizes: '(min-width: 990px) 30vw, 100vw', alt: picture.alt }}
+      </div>
+    {%- endfor -%}
+    {%- for media in product.media -%}
+      {%- assign key = '|' | append: media.id | append: '|' -%}
+      {%- if media.id == featured.id or owned contains key -%}{%- continue -%}{%- endif -%}
+      {%- assign total = total | plus: 1 -%}
+      {% render 'product-media', media: media, ratio: ratio, first: false, title: product.title %}
+    {%- endfor -%}
+  </div>
+
+  <p class="product__media-count" aria-hidden="true" {% if total == 1 %}hidden{% endif %}><span data-gallery-current>1</span> / <span data-gallery-total>{{ total }}</span></p>
+</product-gallery>

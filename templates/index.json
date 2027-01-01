@@ -1,0 +1,430 @@
+{
+  "sections": {
+    "stage": {
+      "type": "stage",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "size": "h3"
+          }
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_tax_note": false,
+            "show_installments": true
+          }
+        },
+        "variant-picker": {
+          "type": "variant-picker",
+          "settings": {
+            "style": "swatch",
+            "pack_option": "Pack"
+          }
+        },
+        "plans": {
+          "type": "purchase-options",
+          "settings": {}
+        },
+        "buy-buttons": {
+          "type": "buy-buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true,
+            "show_pickup_availability": false
+          }
+        },
+        "delivery": {
+          "type": "delivery",
+          "settings": {
+            "min_days": 3,
+            "max_days": 5,
+            "note": "Free returns within 30 days"
+          }
+        },
+        "add-ons": {
+          "type": "add-ons",
+          "settings": {
+            "heading": "Add to your order"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "rating",
+        "price",
+        "variant-picker",
+        "plans",
+        "buy-buttons",
+        "delivery",
+        "add-ons"
+      ],
+      "settings": {
+        "heading": "One thing, made well",
+        "text": "<p>Say in two sentences what it does and who it is for.</p>",
+        "link_label": "See what is inside",
+        "plinth": true,
+        "base": 97,
+        "color_scheme": "scheme_2"
+      }
+    },
+    "layers": {
+      "type": "layers",
+      "blocks": {
+        "part-1": {
+          "type": "part",
+          "settings": {
+            "overlap": 0,
+            "title": "The top",
+            "text": "<p>What it does, and why it is made this way.</p>"
+          }
+        },
+        "part-2": {
+          "type": "part",
+          "settings": {
+            "overlap": 0,
+            "title": "The middle",
+            "text": "<p>What it does, and why it is made this way.</p>"
+          }
+        },
+        "part-3": {
+          "type": "part",
+          "settings": {
+            "overlap": 0,
+            "title": "Something hidden",
+            "text": "<p>What it does, and why it is made this way.</p>"
+          }
+        },
+        "part-4": {
+          "type": "part",
+          "settings": {
+            "overlap": 0,
+            "title": "The working part",
+            "text": "<p>What it does, and why it is made this way.</p>"
+          }
+        },
+        "part-5": {
+          "type": "part",
+          "settings": {
+            "overlap": 0,
+            "title": "The base",
+            "text": "<p>What it does, and why it is made this way.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "part-1",
+        "part-2",
+        "part-3",
+        "part-4",
+        "part-5"
+      ],
+      "settings": {
+        "heading": "What is inside",
+        "heading_size": "h1",
+        "text": "<p>Keep scrolling, and it comes apart.</p>",
+        "size": 100,
+        "column": 100,
+        "color_scheme": "scheme_2"
+      }
+    },
+    "uses": {
+      "type": "uses",
+      "blocks": {
+        "use-1": {
+          "type": "use",
+          "settings": {
+            "title": "At home",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "use-2": {
+          "type": "use",
+          "settings": {
+            "title": "On the road",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "use-3": {
+          "type": "use",
+          "settings": {
+            "title": "At work",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "use-4": {
+          "type": "use",
+          "settings": {
+            "title": "With friends",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "use-5": {
+          "type": "use",
+          "settings": {
+            "title": "As a gift",
+            "from": 0,
+            "to": 0
+          }
+        }
+      },
+      "block_order": [
+        "use-1",
+        "use-2",
+        "use-3",
+        "use-4",
+        "use-5"
+      ],
+      "settings": {
+        "heading": "Made for more than one thing",
+        "heading_size": "h1",
+        "scale": 0,
+        "color_scheme": "scheme_1"
+      }
+    },
+    "versus": {
+      "type": "versus",
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Material",
+            "ours": "Yours",
+            "second": "Theirs"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Weight",
+            "ours": "Yours",
+            "second": "Theirs"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Guarantee",
+            "ours": "Yours",
+            "second": "Theirs"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Repairs",
+            "ours": "Yours",
+            "second": "Theirs"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "label": "Price",
+            "ours": "Yours",
+            "second": "Theirs"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5"
+      ],
+      "settings": {
+        "heading": "Next to what you use now",
+        "heading_size": "h1",
+        "second": "The usual",
+        "color_scheme": "scheme_1"
+      }
+    },
+    "box": {
+      "type": "in-the-box",
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "count": 1,
+            "title": "The product"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "count": 1,
+            "title": "A spare part"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "count": 1,
+            "title": "A short guide"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ],
+      "settings": {
+        "heading": "In the box",
+        "heading_size": "h1",
+        "color_scheme": "scheme_4"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial-1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Share a short quote from a customer.</p>",
+            "author": "Customer name"
+          }
+        },
+        "testimonial-2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Share a short quote from a customer.</p>",
+            "author": "Customer name"
+          }
+        },
+        "testimonial-3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Share a short quote from a customer.</p>",
+            "author": "Customer name"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial-1",
+        "testimonial-2",
+        "testimonial-3"
+      ],
+      "settings": {
+        "heading": "From people who use it",
+        "heading_size": "h1",
+        "per_row": 3,
+        "color_scheme": "scheme_1"
+      }
+    },
+    "timeline": {
+      "type": "timeline",
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "when": "Today",
+            "title": "You order",
+            "text": "<p>Tell customers when the parcel leaves.</p>"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "when": "Day 4",
+            "title": "It is at your door",
+            "text": "<p>Say how it arrives, and what to do first.</p>"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "when": "Day 30",
+            "title": "Keep it or send it back",
+            "text": "<p>Explain how a return works, and who pays for it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ],
+      "settings": {
+        "heading": "Thirty days to decide",
+        "heading_size": "h1",
+        "color_scheme": "scheme_3"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q-1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Tell customers how many working days it takes.</p>"
+          }
+        },
+        "q-2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I send it back?",
+            "answer": "<p>Explain how many days they have, and who pays.</p>"
+          }
+        },
+        "q-3": {
+          "type": "question",
+          "settings": {
+            "question": "What does the guarantee cover?",
+            "answer": "<p>Say what you repair, and for how long.</p>"
+          }
+        },
+        "q-4": {
+          "type": "question",
+          "settings": {
+            "question": "Do you sell spare parts?",
+            "answer": "<p>Link to the parts you sell.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q-1",
+        "q-2",
+        "q-3",
+        "q-4"
+      ],
+      "settings": {
+        "heading": "Questions",
+        "heading_size": "h1",
+        "button_label": "Ask something else",
+        "color_scheme": "scheme_1"
+      }
+    },
+    "finale": {
+      "type": "finale",
+      "settings": {
+        "heading": "Ready when you are",
+        "text": "<p>Repeat the one promise that matters most.</p>",
+        "button_label": "Buy it for",
+        "color_scheme": "scheme_2"
+      }
+    }
+  },
+  "order": [
+    "stage",
+    "layers",
+    "uses",
+    "versus",
+    "box",
+    "testimonials",
+    "timeline",
+    "faq",
+    "finale"
+  ]
+}

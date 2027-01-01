@@ -1,0 +1,23 @@
+{%- comment -%}
+  The colors of a stage that follows its variant, as CSS declarations. Text and buttons keep the colors of
+  the scheme when they can be read on the new background, and turn white when white is easier to read.
+  Usage: style="{% render 'look-style', color: '#ffc629', scheme: section.settings.color_scheme %}"
+{%- endcomment -%}
+{%- liquid
+  assign ink = scheme.settings.text
+  assign on_ink = scheme.settings.button_label
+  assign button = scheme.settings.button
+  assign ink_contrast = color | color_contrast: ink
+  assign white_contrast = color | color_contrast: '#ffffff'
+  if ink_contrast < 4.5 and white_contrast > ink_contrast
+    assign ink = '#ffffff'
+  endif
+  assign button_contrast = color | color_contrast: button
+  if button_contrast < 3 or ink == '#ffffff'
+    assign button = ink
+    assign on_ink = color
+  endif
+  assign border = color | color_mix: ink, 74
+  assign well = color | color_mix: '#ffffff', 72
+-%}
+--color-background: {{ color | color_extract: 'red' }} {{ color | color_extract: 'green' }} {{ color | color_extract: 'blue' }}; --color-text: {{ ink | color_extract: 'red' }} {{ ink | color_extract: 'green' }} {{ ink | color_extract: 'blue' }}; --color-outline-button: {{ ink | color_extract: 'red' }} {{ ink | color_extract: 'green' }} {{ ink | color_extract: 'blue' }}; --color-button: {{ button | color_extract: 'red' }} {{ button | color_extract: 'green' }} {{ button | color_extract: 'blue' }}; --color-button-label: {{ on_ink | color_extract: 'red' }} {{ on_ink | color_extract: 'green' }} {{ on_ink | color_extract: 'blue' }}; --color-accent: {{ ink | color_extract: 'red' }} {{ ink | color_extract: 'green' }} {{ ink | color_extract: 'blue' }}; --color-border: {{ border | color_extract: 'red' }} {{ border | color_extract: 'green' }} {{ border | color_extract: 'blue' }}; --color-well: {{ well | color_extract: 'red' }} {{ well | color_extract: 'green' }} {{ well | color_extract: 'blue' }};
